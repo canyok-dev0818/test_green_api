@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GREEN-API — тест методов</title>
+  <style>
+    :root {
+      --border: #c8c8c8;
+      --bg: #f5f5f5;
+      --panel: #fff;
+      --text: #222;
+      --muted: #666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .col {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1rem 1.25rem;
+    }
+    .section {
+      margin-bottom: 1.25rem;
+    }
+    .section:last-child { margin-bottom: 0; }
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font: inherit;
+    }
+    textarea { min-height: 5rem; resize: vertical; }
+    .field { margin-bottom: 0.65rem; }
+    .field:last-child { margin-bottom: 0; }
+    .hint {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #e8e8e8;
+    }
+    button:hover { background: #ddd; }
+    button:active { background: #cfcfcf; }
+    .row-btns button { margin-top: 0.4rem; }
+    .row-btns button:first-child { margin-top: 0; }
+    .response-label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    #response {
+      width: 100%;
+      min-height: 320px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fafafa;
+      color: #111;
+    }
+    .status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>GREEN-API — вызовы методов</h1>
+    <div class="grid">
+      <div class="col" id="left">
+        <div class="section">
+          <div class="section-title">Параметры подключения</div>
+          <div class="field">
+            <label for="idInstance">idInstance</label>
+            <input type="text" id="idInstance" name="idInstance" autocomplete="off" placeholder="из личного кабинета" />
+          </div>
+          <div class="field">
+            <label for="apiTokenInstance">ApiTokenInstance</label>
+            <input type="text" id="apiTokenInstance" name="apiTokenInstance" autocomplete="off" placeholder="токен инстанса" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Общие методы</div>
+          <div class="row-btns">
+            <button type="button" id="btnGetSettings">getSettings</button>
+            <button type="button" id="btnGetState">getStateInstance</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Отправка сообщения</div>
+          <div class="field">
+            <label for="phoneMsg">Номер телефона</label>
+            <input type="text" id="phoneMsg" placeholder="77771234567" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="messageBody">Текст сообщения</label>
+            <textarea id="messageBody" placeholder="Hello World!"></textarea>
+          </div>
+          <button type="button" id="btnSendMessage">sendMessage</button>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Отправка файла по прямой ссылке</div>
+          <div class="field">
+            <label for="phoneFile">Номер телефона</label>
+            <input type="text" id="phoneFile" placeholder="77771234567" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="fileUrl">URL файла</label>
+            <input type="text" id="fileUrl" placeholder="https://my.site.com/img/horse.png" autocomplete="off" />
+            <div class="hint">Нужна прямая ссылка на файл (jpg, png, pdf и т.д.), а не ссылка на HTML-страницу или страницу с ошибкой.</div>
+          </div>
+          <button type="button" id="btnSendFile">sendFileByUrl</button>
+        </div>
+      </div>
+
+      <div class="col" id="right">
+        <div class="response-label">Ответ:</div>
+        <textarea id="response" readonly spellcheck="false" aria-readonly="true"></textarea>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const $ = function (id) { return document.getElementById(id); };
+
+      function creds() {
+        return {
+          idInstance: $("idInstance").value.trim(),
+          apiTokenInstance: $("apiTokenInstance").value.trim()
+        };
+      }
+
+      function setResponse(text, httpStatus) {
+        $("response").value = text;
+        $("status").textContent = httpStatus != null ? "HTTP " + httpStatus : "";
+      }
+
+      async function postJSON(path, body) {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const raw = await res.text();
+        let pretty = raw;
+        try {
+          pretty = JSON.stringify(JSON.parse(raw), null, 2);
+        } catch (e) {
+          /* leave as text */
+        }
+        setResponse(pretty, res.status);
+      }
+
+      $("btnGetSettings").addEventListener("click", function () {
+        postJSON("/api/getSettings", creds());
+      });
+      $("btnGetState").addEventListener("click", function () {
+        postJSON("/api/getStateInstance", creds());
+      });
+      $("btnSendMessage").addEventListener("click", function () {
+        postJSON("/api/sendMessage", Object.assign({}, creds(), {
+          phone: $("phoneMsg").value,
+          message: $("messageBody").value
+        }));
+      });
+      $("btnSendFile").addEventListener("click", function () {
+        postJSON("/api/sendFileByUrl", Object.assign({}, creds(), {
+          phone: $("phoneFile").value,
+          urlFile: $("fileUrl").value.trim()
+        }));
+      });
+    })();
+  </script>
+</body>
+</html>
